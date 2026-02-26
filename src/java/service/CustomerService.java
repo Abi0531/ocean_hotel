@@ -60,5 +60,23 @@ public class CustomerService {
             return false;
         }
     }
+
+    public Customer getCustomerByEmail(String email) {
+        try {
+            return customerDAO.getCustomerByEmail(email);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public boolean changePassword(int customerId, String newPassword) {
+        try {
+            return customerDAO.changePassword(customerId, newPassword);
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
     
 }

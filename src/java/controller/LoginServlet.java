@@ -15,17 +15,22 @@ import jakarta.servlet.http.HttpSession;
 import dao.StaffDAO;
 import model.Staff;
 import service.StaffService;
+import dao.CustomerDAO;
+import model.Customer;
+import service.CustomerService;
 import util.DBConnection;
 import java.sql.Connection;
+import org.mindrot.jbcrypt.BCrypt;
 
 /**
  *
  * @author keeth
  */
-@WebServlet(name = "LoginServlet", urlPatterns = {"/LoginServlet"})
+@WebServlet(name = "LoginServlet", urlPatterns = { "/LoginServlet" })
 public class LoginServlet extends HttpServlet {
 
     private StaffService staffService;
+    private CustomerService customerService;
 
     @Override
     public void init() throws ServletException {
@@ -33,6 +38,9 @@ public class LoginServlet extends HttpServlet {
             Connection conn = DBConnection.getDatabaseConnection();
             StaffDAO staffDAO = new StaffDAO(conn);
             staffService = new StaffService(staffDAO);
+
+            CustomerDAO customerDAO = new CustomerDAO(conn);
+            customerService = new CustomerService(customerDAO);
         } catch (Exception e) {
             throw new ServletException("Database Connection Failed", e);
         }
@@ -77,9 +85,22 @@ public class LoginServlet extends HttpServlet {
                 response.sendRedirect("staff/dashboard.jsp");
             }
         } else {
-            // Login failed
-            request.setAttribute("error", "Invalid username or password");
-            request.getRequestDispatcher("login.jsp").forward(request, response);
+            // Try customer login using the username as email
+            Customer customer = customerService.getCustomerByEmail(username);
+
+            if (customer != null && BCrypt.checkpw(password, customer.getPassword())) {
+                // Login successful
+                HttpSession session = request.getSession();
+                session.setAttribute("loggedInCustomer", customer);
+                session.setAttribute("customerId", customer.getCustomerId());
+                session.setAttribute("customerName", customer.getFirstName() + " " + customer.getLastName());
+
+                response.sendRedirect("User/home.jsp?message=Login successful");
+            } else {
+                // Login failed for both staff and customer
+                request.setAttribute("error", "Invalid username or password");
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+            }
         }
     }
 }

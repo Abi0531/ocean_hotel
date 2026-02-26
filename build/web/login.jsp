@@ -73,6 +73,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: background 0.3s;
+            margin-bottom: 15px;
         }
         
         button:hover {
@@ -105,6 +106,33 @@
             padding: 10px;
             border-radius: 5px;
             margin-top: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .register-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .customer-note {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 8px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 13px;
         }
     </style>
 </head>
@@ -121,9 +149,9 @@
         
         <form action="LoginServlet" method="POST">
             <div class="input-group">
-                <label for="username">Username</label>
+                <label for="username">Username / Email</label>
                 <input type="text" id="username" name="username" required 
-                       placeholder="Enter your username">
+                       placeholder="Enter username or email">
             </div>
             
             <div class="input-group">
@@ -140,7 +168,16 @@
             <div class="demo-credentials">
                 <p><strong>Admin:</strong> admin / admin123</p>
                 <p><strong>Staff:</strong> staff / staff123</p>
+                <p><strong>Customer:</strong> john@email.com / pass123</p>
             </div>
+            
+            <div class="customer-note">
+                <strong>Note:</strong> Customers login with their email address
+            </div>
+        </div>
+        
+        <div class="register-link">
+            <p>Don't have an account? <a href="CustomerController?action=register">Register as Customer</a></p>
         </div>
     </div>
 </body>
