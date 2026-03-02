@@ -24,7 +24,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.mindrot.jbcrypt.BCrypt; // Add this dependency for password hashing
 
-@WebServlet(name = "CustomerController", urlPatterns = {"/CustomerController"})
+@WebServlet(name = "CustomerController", urlPatterns = { "/CustomerController" })
 public class CustomerController extends HttpServlet {
 
     private CustomerService customerService;
@@ -48,7 +48,7 @@ public class CustomerController extends HttpServlet {
             throws ServletException, IOException {
 
         String action = request.getParameter("action");
-        
+
         // Check if it's an API request or page request
         String acceptHeader = request.getHeader("Accept");
         boolean isApiRequest = acceptHeader != null && acceptHeader.contains("application/json");
@@ -108,7 +108,7 @@ public class CustomerController extends HttpServlet {
                     if (session != null) {
                         session.invalidate();
                     }
-                    response.sendRedirect("login.jsp?message=Logged out successfully");
+                    response.sendRedirect(request.getContextPath() + "/User/home.jsp?message=Logged out successfully");
                     return;
                 default:
                     response.sendRedirect("CustomerController?action=list");
@@ -157,7 +157,7 @@ public class CustomerController extends HttpServlet {
                 try {
                     int deleteId = Integer.parseInt(request.getParameter("id"));
                     boolean deleted = customerService.deleteCustomer(deleteId);
-                    
+
                     Map<String, String> result = new HashMap<>();
                     if (deleted) {
                         response.setStatus(HttpServletResponse.SC_OK);
@@ -189,7 +189,7 @@ public class CustomerController extends HttpServlet {
             throws ServletException, IOException {
 
         String action = request.getParameter("action");
-        
+
         // Check if it's an API request or form submission
         String acceptHeader = request.getHeader("Accept");
         boolean isApiRequest = acceptHeader != null && acceptHeader.contains("application/json");
@@ -216,11 +216,11 @@ public class CustomerController extends HttpServlet {
             case "update":
                 updateCustomer(request, response, isApiRequest);
                 break;
-                
+
             case "login":
                 loginCustomer(request, response, isApiRequest);
                 break;
-                
+
             case "changePassword":
                 changePassword(request, response, isApiRequest);
                 break;
@@ -252,10 +252,10 @@ public class CustomerController extends HttpServlet {
 
         // Validate input
         if (firstName == null || firstName.trim().isEmpty() ||
-            lastName == null || lastName.trim().isEmpty() ||
-            email == null || email.trim().isEmpty() ||
-            password == null || password.trim().isEmpty() ||
-            phone == null || phone.trim().isEmpty()) {
+                lastName == null || lastName.trim().isEmpty() ||
+                email == null || email.trim().isEmpty() ||
+                password == null || password.trim().isEmpty() ||
+                phone == null || phone.trim().isEmpty()) {
 
             String errorMsg = "First name, last name, email, password and phone are required";
             if (isApiRequest) {
@@ -419,7 +419,7 @@ public class CustomerController extends HttpServlet {
             session.setAttribute("loggedInCustomer", customer);
             session.setAttribute("customerId", customer.getCustomerId());
             session.setAttribute("customerName", customer.getFirstName() + " " + customer.getLastName());
-            
+
             if (isApiRequest) {
                 response.setContentType("application/json");
                 response.setStatus(HttpServletResponse.SC_OK);
@@ -479,8 +479,8 @@ public class CustomerController extends HttpServlet {
 
         // Validate input
         if (currentPassword == null || currentPassword.trim().isEmpty() ||
-            newPassword == null || newPassword.trim().isEmpty() ||
-            confirmPassword == null || confirmPassword.trim().isEmpty()) {
+                newPassword == null || newPassword.trim().isEmpty() ||
+                confirmPassword == null || confirmPassword.trim().isEmpty()) {
 
             String errorMsg = "All password fields are required";
             if (isApiRequest) {
@@ -530,12 +530,12 @@ public class CustomerController extends HttpServlet {
 
         // Get customer and verify current password
         Customer customer = customerService.getCustomerById(customerId);
-        
+
         if (customer != null && BCrypt.checkpw(currentPassword, customer.getPassword())) {
             // Hash new password and update
             String hashedNewPassword = BCrypt.hashpw(newPassword, BCrypt.gensalt());
             boolean success = customerService.changePassword(customerId, hashedNewPassword);
-            
+
             if (success) {
                 if (isApiRequest) {
                     response.setContentType("application/json");
@@ -586,15 +586,15 @@ public class CustomerController extends HttpServlet {
             String email = request.getParameter("email");
             String phone = request.getParameter("phone");
             String address = request.getParameter("address");
-            
+
             // Password is optional for update - only if provided
             String password = request.getParameter("password");
 
             // Validate input
             if (firstName == null || firstName.trim().isEmpty() ||
-                lastName == null || lastName.trim().isEmpty() ||
-                email == null || email.trim().isEmpty() ||
-                phone == null || phone.trim().isEmpty()) {
+                    lastName == null || lastName.trim().isEmpty() ||
+                    email == null || email.trim().isEmpty() ||
+                    phone == null || phone.trim().isEmpty()) {
 
                 if (isApiRequest) {
                     response.setContentType("application/json");
@@ -673,7 +673,7 @@ public class CustomerController extends HttpServlet {
             customer.setEmail(email);
             customer.setPhone(phone);
             customer.setAddress(address);
-            
+
             // Hash and set password if provided
             if (password != null && !password.trim().isEmpty()) {
                 String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());

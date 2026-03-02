@@ -1,4 +1,4 @@
-/*
+    /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
  */
@@ -75,7 +75,7 @@ public class LoginServlet extends HttpServlet {
             HttpSession session = request.getSession();
             session.setAttribute("loggedInStaff", staff);
             session.setAttribute("staffId", staff.getStaffId());
-            session.setAttribute("staffName", staff.getFullName());
+            session.setAttribute("staffName", staff.getName());
             session.setAttribute("roleId", staff.getRoleId());
 
             // Role-based redirection

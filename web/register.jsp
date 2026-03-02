@@ -1,296 +1,205 @@
-<%-- 
-    Document   : register
-    Created on : 22 Feb 2026, 11:10:18 am
-    Author     : keeth
---%>
+<%-- register.jsp - Ocean View Resort Customer Registration --%>
+    <%@page contentType="text/html" pageEncoding="UTF-8" %>
+        <!DOCTYPE html>
+        <html lang="en">
 
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
-<!DOCTYPE html>
-<html>
-    <head>
-  <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Customer Registration - Ocean</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        
-        .registration-container {
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            width: 100%;
-            max-width: 600px;
-        }
-        
-        h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 10px;
-            font-size: 28px;
-        }
-        
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 16px;
-        }
-        
-        .form-row {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        
-        .form-group {
-            flex: 1;
-            margin-bottom: 20px;
-        }
-        
-        label {
-            display: block;
-            margin-bottom: 5px;
-            color: #555;
-            font-weight: 500;
-        }
-        
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 14px;
-            transition: border-color 0.3s;
-        }
-        
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-        
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-        
-        .error-message {
-            background: #fee;
-            color: #c33;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            text-align: center;
-            border: 1px solid #fcc;
-        }
-        
-        .success-message {
-            background: #e8f5e9;
-            color: #2e7d32;
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            text-align: center;
-            border: 1px solid #a5d6a7;
-        }
-        
-        .btn-group {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-decoration: none;
-            text-align: center;
-        }
-        
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background: #5a67d8;
-        }
-        
-        .btn-secondary {
-            background: #6c757d;
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: #5a6268;
-        }
-        
-        .required-field::after {
-            content: " *";
-            color: #e74c3c;
-        }
-        
-        .note {
-            text-align: center;
-            margin-top: 20px;
-            color: #666;
-            font-size: 14px;
-        }
-        
-        .note a {
-            color: #667eea;
-            text-decoration: none;
-        }
-        
-        .note a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
-    <div class="registration-container">
-        <h2>Customer Registration</h2>
-        <div class="subtitle">Join with Ocean today!</div>
-        
-        <%-- Display error message if any --%>
-        <% if (request.getAttribute("error") != null) { %>
-            <div class="error-message">
-                <%= request.getAttribute("error") %>
-            </div>
-        <% } %>
-        
-        <%-- Display success message if any --%>
-        <% if (session.getAttribute("successMessage") != null) { %>
-            <div class="success-message">
-                <%= session.getAttribute("successMessage") %>
-            </div>
-            <% session.removeAttribute("successMessage"); %>
-        <% } %>
-        
-        <form action="CustomerController" method="POST" onsubmit="return validateForm()">
-            <input type="hidden" name="action" value="register">
-            
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="firstName" class="required-field">First Name</label>
-                    <input type="text" id="firstName" name="firstName" 
-                           value="<%= request.getAttribute("firstName") != null ? request.getAttribute("firstName") : "" %>"
-                           placeholder="Enter first name" required>
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Create Account – Ocean View Resort</title>
+            <meta name="description" content="Register for an Ocean View Resort account.">
+            <link rel="preconnect" href="https://fonts.googleapis.com">
+            <link
+                href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+                rel="stylesheet">
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/User/css/register.css">
+        </head>
+
+        <body>
+
+            <div class="auth-card">
+                <!-- Logo -->
+                <div class="logo-area">
+                    <span class="logo-icon">&#127754;</span>
+                    <h1>Ocean View Resort</h1>
+                    <p>Create your free guest account</p>
                 </div>
-                
-                <div class="form-group">
-                    <label for="lastName" class="required-field">Last Name</label>
-                    <input type="text" id="lastName" name="lastName" 
-                           value="<%= request.getAttribute("lastName") != null ? request.getAttribute("lastName") : "" %>"
-                           placeholder="Enter last name" required>
-                </div>
+
+                <%-- Error alert --%>
+                    <% if (request.getAttribute("error") !=null) { %>
+                        <div class="alert alert-error">&#9888; <%= request.getAttribute("error") %>
+                        </div>
+                        <% } %>
+
+                            <%-- Success alert --%>
+                                <% if (session.getAttribute("successMessage") !=null) { %>
+                                    <div class="alert alert-success">&#10003; <%= session.getAttribute("successMessage")
+                                            %>
+                                    </div>
+                                    <% session.removeAttribute("successMessage"); %>
+                                        <% } %>
+
+                                            <form action="${pageContext.request.contextPath}/CustomerController"
+                                                method="POST" onsubmit="return validateForm()" novalidate>
+                                                <input type="hidden" name="action" value="register">
+
+                                                <!-- PERSONAL INFO -->
+                                                <div class="section-label">&#128100; Personal Information</div>
+                                                <div class="form-grid">
+                                                    <div class="form-group">
+                                                        <label for="firstName" class="required-star">First Name</label>
+                                                        <div class="input-wrap">
+                                                            <span class="input-icon">&#128100;</span>
+                                                            <input type="text" id="firstName" name="firstName" required
+                                                                placeholder="John" value="${requestScope.firstName}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="lastName" class="required-star">Last Name</label>
+                                                        <div class="input-wrap">
+                                                            <span class="input-icon">&#128100;</span>
+                                                            <input type="text" id="lastName" name="lastName" required
+                                                                placeholder="Smith" value="${requestScope.lastName}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-full">
+                                                        <label for="email" class="required-star">Email Address</label>
+                                                        <div class="input-wrap">
+                                                            <span class="input-icon">&#9993;</span>
+                                                            <input type="email" id="email" name="email" required
+                                                                placeholder="john@example.com"
+                                                                value="${requestScope.email}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- SECURITY -->
+                                                <div class="section-label">&#128274; Security</div>
+                                                <div class="form-grid">
+                                                    <div class="form-group">
+                                                        <label for="password" class="required-star">Password</label>
+                                                        <div class="input-wrap">
+                                                            <span class="input-icon">&#128274;</span>
+                                                            <input type="password" id="password" name="password"
+                                                                required placeholder="Min. 6 characters"
+                                                                oninput="updateStrength(this.value)">
+                                                            <span class="toggle-pw"
+                                                                onclick="togglePw('password', this)">&#128065;</span>
+                                                        </div>
+                                                        <div class="pw-strength">
+                                                            <div class="pw-bar" id="pwBar"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <label for="confirmPassword" class="required-star">Confirm
+                                                            Password</label>
+                                                        <div class="input-wrap">
+                                                            <span class="input-icon">&#128274;</span>
+                                                            <input type="password" id="confirmPassword"
+                                                                name="confirmPassword" required
+                                                                placeholder="Repeat password">
+                                                            <span class="toggle-pw"
+                                                                onclick="togglePw('confirmPassword', this)">&#128065;</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- CONTACT -->
+                                                <div class="section-label">&#128222; Contact Details</div>
+                                                <div class="form-grid">
+                                                    <div class="form-group">
+                                                        <label for="phone" class="required-star">Phone Number</label>
+                                                        <div class="input-wrap">
+                                                            <span class="input-icon">&#128222;</span>
+                                                            <input type="tel" id="phone" name="phone" required
+                                                                placeholder="+1 234 567 8900"
+                                                                value="${requestScope.phone}">
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-full">
+                                                        <label for="address">Address (optional)</label>
+                                                        <div class="input-wrap textarea-wrap">
+                                                            <span class="input-icon">&#127968;</span>
+                                                            <textarea id="address" name="address"
+                                                                placeholder="Enter your address...">${requestScope.address}</textarea>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="btn-group">
+                                                    <button type="submit" class="btn-submit">&#9989; Create
+                                                        Account</button>
+                                                    <a href="${pageContext.request.contextPath}/login.jsp"
+                                                        class="btn-back">&#8592; Sign In</a>
+                                                </div>
+                                            </form>
+
+                                            <div class="auth-footer">
+                                                Already have an account? <a
+                                                    href="${pageContext.request.contextPath}/login.jsp">Sign in here</a>
+                                            </div>
+                                            <div class="req-note">Fields marked with * are required</div>
             </div>
-            
-            <div class="form-group">
-                <label for="email" class="required-field">Email Address</label>
-                <input type="email" id="email" name="email" 
-                       value="<%= request.getAttribute("email") != null ? request.getAttribute("email") : "" %>"
-                       placeholder="Enter email address" required>
-            </div>
-            
-            <div class="form-row">
-                <div class="form-group">
-                    <label for="password" class="required-field">Password</label>
-                    <input type="password" id="password" name="password" 
-                           placeholder="Enter password" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="confirmPassword" class="required-field">Confirm Password</label>
-                    <input type="password" id="confirmPassword" name="confirmPassword" 
-                           placeholder="Confirm password" required>
-                </div>
-            </div>
-            
-            <div class="form-group">
-                <label for="phone" class="required-field">Phone Number</label>
-                <input type="tel" id="phone" name="phone" 
-                       value="<%= request.getAttribute("phone") != null ? request.getAttribute("phone") : "" %>"
-                       placeholder="Enter phone number" required>
-            </div>
-            
-            <div class="form-group">
-                <label for="address">Address</label>
-                <textarea id="address" name="address" placeholder="Enter full address"><%= request.getAttribute("address") != null ? request.getAttribute("address") : "" %></textarea>
-            </div>
-            
-            <div class="btn-group">
-                <button type="submit" class="btn btn-primary">Register</button>
-                <a href="CustomerController?action=list" class="btn btn-secondary">View Customers</a>
-            </div>
-        </form>
-        
-        <div class="note">
-            <p>Already have an account? <a href="login.jsp">Login here</a></p>
-            <p style="margin-top: 10px; font-size: 12px; color: #999;">Fields marked with * are required</p>
-        </div>
-    </div>
-    
-    <script>
-        function validateForm() {
-            var firstName = document.getElementById('firstName').value.trim();
-            var lastName = document.getElementById('lastName').value.trim();
-            var email = document.getElementById('email').value.trim();
-            var password = document.getElementById('password').value;
-            var confirmPassword = document.getElementById('confirmPassword').value;
-            var phone = document.getElementById('phone').value.trim();
-            
-            if (firstName === '' || lastName === '' || email === '' || password === '' || confirmPassword === '' || phone === '') {
-                alert('Please fill in all required fields');
-                return false;
-            }
-            
-            if (password.length < 6) {
-                alert('Password must be at least 6 characters long');
-                return false;
-            }
-            
-            if (password !== confirmPassword) {
-                alert('Passwords do not match');
-                return false;
-            }
-            
-            // Email validation
-            var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                alert('Please enter a valid email address');
-                return false;
-            }
-            
-            // Phone validation (basic)
-            var phoneRegex = /^[0-9+\-\s()]{10,}$/;
-            if (!phoneRegex.test(phone)) {
-                alert('Please enter a valid phone number (minimum 10 digits)');
-                return false;
-            }
-            
-            return true;
-        }
-    </script>
-</body>
-</html>
+
+            <script>
+                function togglePw(fieldId, icon) {
+                    const el = document.getElementById(fieldId);
+                    const hide = el.type === 'password';
+                    el.type = hide ? 'text' : 'password';
+                    icon.style.color = hide ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.4)';
+                }
+
+                function updateStrength(val) {
+                    const bar = document.getElementById('pwBar');
+                    let score = 0;
+                    if (val.length >= 6) score++;
+                    if (val.length >= 10) score++;
+                    if (/[A-Z]/.test(val)) score++;
+                    if (/[0-9]/.test(val)) score++;
+                    if (/[^A-Za-z0-9]/.test(val)) score++;
+                    const pct = [0, 20, 40, 60, 80, 100][score];
+                    const color = ['', '#ff4444', '#ff9900', '#ffd700', '#00c875', '#00e090'][score];
+                    bar.style.width = pct + '%';
+                    bar.style.background = color;
+                }
+
+                function validateForm() {
+                    const fn = document.getElementById('firstName').value.trim();
+                    const ln = document.getElementById('lastName').value.trim();
+                    const em = document.getElementById('email').value.trim();
+                    const pw = document.getElementById('password').value;
+                    const cpw = document.getElementById('confirmPassword').value;
+                    const ph = document.getElementById('phone').value.trim();
+
+                    if (!fn || !ln || !em || !pw || !cpw || !ph) {
+                        showError('Please fill in all required fields.'); return false;
+                    }
+                    if (pw.length < 6) {
+                        showError('Password must be at least 6 characters.'); return false;
+                    }
+                    if (pw !== cpw) {
+                        showError('Passwords do not match.'); return false;
+                    }
+                    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+                        showError('Please enter a valid email address.'); return false;
+                    }
+                    if (!/^[0-9+\-\s()]{10,}$/.test(ph)) {
+                        showError('Please enter a valid phone number (min. 10 digits).'); return false;
+                    }
+                    return true;
+                }
+
+                function showError(msg) {
+                    // Remove existing alert
+                    document.querySelectorAll('.alert-error').forEach(e => e.remove());
+                    const div = document.createElement('div');
+                    div.className = 'alert alert-error';
+                    div.innerHTML = '&#9888; ' + msg;
+                    document.querySelector('form').prepend(div);
+                    div.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            </script>
+
+        </body>
+
+        </html>

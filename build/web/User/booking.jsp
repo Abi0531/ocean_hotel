@@ -905,22 +905,26 @@
                         <div class="two-col">
                             <div class="form-group" id="fg-firstName">
                                 <label for="firstName">First Name</label>
-                                <input type="text" id="firstName" placeholder="John">
+                                <input type="text" id="firstName" placeholder="John"
+                                    value="${sessionScope.loggedInCustomer != null ? sessionScope.loggedInCustomer.firstName : ''}">
                                 <span class="error-msg">First name is required.</span>
                             </div>
                             <div class="form-group" id="fg-lastName">
                                 <label for="lastName">Last Name</label>
-                                <input type="text" id="lastName" placeholder="Smith">
+                                <input type="text" id="lastName" placeholder="Smith"
+                                    value="${sessionScope.loggedInCustomer != null ? sessionScope.loggedInCustomer.lastName : ''}">
                                 <span class="error-msg">Last name is required.</span>
                             </div>
                             <div class="form-group full-col" id="fg-email">
                                 <label for="guestEmail">Email Address</label>
-                                <input type="email" id="guestEmail" placeholder="john@example.com">
+                                <input type="email" id="guestEmail" placeholder="john@example.com"
+                                    value="${sessionScope.loggedInCustomer != null ? sessionScope.loggedInCustomer.email : ''}">
                                 <span class="error-msg">Please enter a valid email address.</span>
                             </div>
                             <div class="form-group" id="fg-phone">
                                 <label for="guestPhone">Phone / WhatsApp</label>
-                                <input type="tel" id="guestPhone" placeholder="+1 234 567 8900">
+                                <input type="tel" id="guestPhone" placeholder="+1 234 567 8900"
+                                    value="${sessionScope.loggedInCustomer != null ? sessionScope.loggedInCustomer.phone : ''}">
                                 <span class="error-msg">Phone number is required.</span>
                             </div>
                             <div class="form-group" id="fg-country">

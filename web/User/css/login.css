@@ -1,0 +1,306 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ocean-dark: #0a1628;
+    --ocean-mid: #0d3b6e;
+    --ocean-blue: #0277bd;
+    --ocean-light: #4fc3f7;
+    --coral: #ff6b6b;
+    --coral-dark: #ee5a24;
+    --gold: #ffd700;
+    --white: #ffffff;
+    --border: rgba(255, 255, 255, 0.15);
+    --success: #00c875;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, var(--ocean-dark) 0%, #0d2f5e 55%, #0f4fa8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative blobs */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+body::before {
+    width: 500px;
+    height: 500px;
+    background: #4fc3f7;
+    top: -120px;
+    right: -120px;
+}
+
+body::after {
+    width: 400px;
+    height: 400px;
+    background: #ff6b6b;
+    bottom: -100px;
+    left: -100px;
+}
+
+/* ===== CARD ===== */
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-radius: 28px;
+    padding: 2.8rem 2.5rem 2.5rem;
+    position: relative;
+    animation: slideUp 0.5s ease both;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo area */
+.logo-area {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo-icon {
+    font-size: 2.8rem;
+    filter: drop-shadow(0 0 14px rgba(79, 195, 247, 0.7));
+    animation: float 3s ease-in-out infinite;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.logo-area h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--white);
+    letter-spacing: 0.3px;
+}
+
+.logo-area p {
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.82rem;
+    margin-top: 0.3rem;
+    letter-spacing: 0.3px;
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    margin-bottom: 1.4rem;
+}
+
+.alert-error {
+    background: rgba(255, 107, 107, 0.18);
+    color: #ff9a9a;
+    border: 1px solid rgba(255, 107, 107, 0.35);
+}
+
+.alert-success {
+    background: rgba(0, 200, 117, 0.15);
+    color: #4dffa0;
+    border: 1px solid rgba(0, 200, 117, 0.3);
+}
+
+/* ===== FORM ===== */
+.form-group {
+    margin-bottom: 1.4rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0.5rem;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.82rem 1rem 0.82rem 2.7rem;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    color: var(--white);
+    outline: none;
+    transition: border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.form-group input:focus {
+    border-color: var(--ocean-light);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.25);
+}
+
+/* Toggle password */
+.toggle-pw {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 1rem;
+    user-select: none;
+    transition: color 0.2s;
+}
+
+.toggle-pw:hover {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.btn-submit {
+    width: 100%;
+    padding: 0.9rem;
+    background: linear-gradient(135deg, var(--coral), var(--coral-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(238, 90, 36, 0.4);
+    transition: all 0.3s ease;
+    margin-top: 0.4rem;
+    letter-spacing: 0.3px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(238, 90, 36, 0.55);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.divider span {
+    color: rgba(255, 255, 255, 0.35);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* ===== FOOTER LINK ===== */
+.auth-footer {
+    text-align: center;
+    font-size: 0.83rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.auth-footer a {
+    color: var(--ocean-light);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.auth-footer a:hover {
+    color: #fff;
+}
+
+/* Back to home */
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 1.8rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.back-home:hover {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 2rem 1.4rem;
+    }
+}
