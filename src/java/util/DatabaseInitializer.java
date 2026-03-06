@@ -10,7 +10,7 @@ public class DatabaseInitializer {
                 try (Connection con = DBConnection.getConnection();
                                 Statement stmt = con.createStatement()) {
 
-                        // 1️⃣ Create Database
+                        // 1. Create Database
                         stmt.executeUpdate("CREATE DATABASE IF NOT EXISTS hotel_reservation");
 
                         System.out.println("Database created or already exists.");
@@ -19,7 +19,7 @@ public class DatabaseInitializer {
                         e.printStackTrace();
                 }
 
-                // 2️⃣ Create Tables inside database
+                // 2. Create Tables inside database
                 try (Connection con = DBConnection.getDatabaseConnection();
                                 Statement stmt = con.createStatement()) {
 
@@ -74,23 +74,77 @@ public class DatabaseInitializer {
                                                         "address VARCHAR(255)," +
                                                         "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
 
+                        // Create Room Type Table
                         stmt.executeUpdate(
                                         "CREATE TABLE IF NOT EXISTS room_type (" +
-                                                        "room_type_id INT AUTO_INCREMENT PRIMARY KEY," +
-                                                        "type_name VARCHAR(100) NOT NULL," +
-                                                        "description TEXT)");
+                                                        "type_id INT PRIMARY KEY AUTO_INCREMENT," +
+                                                        "type_name VARCHAR(100) NOT NULL UNIQUE," +
+                                                        "description TEXT," +
+                                                        "base_price DECIMAL(10,2) NOT NULL," +
+                                                        "max_adults INT NOT NULL," +
+                                                        "max_children INT DEFAULT 0," +
+                                                        "bed_type VARCHAR(100)," +
+                                                        "image_url VARCHAR(255) NOT NULL," +
+                                                        "total_rooms INT DEFAULT 0," +
+                                                        "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
+                                                        "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP)");
 
+                        // Create Room Table
                         stmt.executeUpdate(
                                         "CREATE TABLE IF NOT EXISTS room (" +
-                                                        "room_id INT AUTO_INCREMENT PRIMARY KEY," +
-                                                        "room_number VARCHAR(50) NOT NULL UNIQUE," +
-                                                        "room_type_id INT," +
-                                                        "price_per_night DECIMAL(10, 2) NOT NULL," +
-                                                        "capacity INT NOT NULL," +
-                                                        "status VARCHAR(50) DEFAULT 'AVAILABLE'," +
-                                                        "description TEXT," +
+                                                        "room_id INT PRIMARY KEY AUTO_INCREMENT," +
+                                                        "room_number VARCHAR(20) NOT NULL UNIQUE," +
+                                                        "type_id INT NOT NULL," +
+                                                        "floor_number INT," +
+                                                        "status ENUM('Available', 'Occupied', 'Maintenance', 'Reserved') DEFAULT 'Available',"
+                                                        +
+                                                        "is_active BOOLEAN DEFAULT TRUE," +
                                                         "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
-                                                        "FOREIGN KEY (room_type_id) REFERENCES room_type(room_type_id))");
+                                                        "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,"
+                                                        +
+                                                        "CONSTRAINT fk_room_type " +
+                                                        "FOREIGN KEY (type_id) " +
+                                                        "REFERENCES room_type(type_id) " +
+                                                        "ON DELETE CASCADE)");
+
+                        stmt.executeUpdate(
+                                        "CREATE TABLE IF NOT EXISTS reservation (" +
+                                                        "reservation_id INT AUTO_INCREMENT PRIMARY KEY," +
+                                                        "booking_ref VARCHAR(20) NOT NULL UNIQUE," +
+                                                        "customer_id INT NULL," +
+                                                        "guest_first_name VARCHAR(100) NOT NULL," +
+                                                        "guest_last_name VARCHAR(100) NOT NULL," +
+                                                        "guest_email VARCHAR(150) NOT NULL," +
+                                                        "guest_phone VARCHAR(50) NOT NULL," +
+                                                        "guest_country VARCHAR(100)," +
+                                                        "check_in_date DATE NOT NULL," +
+                                                        "check_out_date DATE NOT NULL," +
+                                                        "num_guests INT NOT NULL," +
+                                                        "num_nights INT NOT NULL," +
+                                                        "room_type_id INT NOT NULL," +
+                                                        "total_room_rate DECIMAL(10, 2) NOT NULL," +
+                                                        "add_ons VARCHAR(255)," +
+                                                        "add_ons_cost DECIMAL(10, 2) DEFAULT 0.00," +
+                                                        "total_amount DECIMAL(10, 2) NOT NULL," +
+                                                        "special_requests TEXT," +
+                                                        "status ENUM('Pending', 'Confirmed', 'Cancelled', 'Checked-in', 'Checked-out') DEFAULT 'Pending',"
+                                                        +
+                                                        "email_token VARCHAR(100)," +
+                                                        "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
+                                                        "updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,"
+                                                        +
+                                                        "FOREIGN KEY (customer_id) REFERENCES customer(customer_id) ON DELETE SET NULL,"
+                                                        +
+                                                        "FOREIGN KEY (room_type_id) REFERENCES room_type(type_id))");
+
+                        stmt.executeUpdate(
+                                        "CREATE TABLE IF NOT EXISTS reservation_room (" +
+                                                        "reservation_id INT NOT NULL," +
+                                                        "room_id INT NOT NULL," +
+                                                        "PRIMARY KEY (reservation_id, room_id)," +
+                                                        "FOREIGN KEY (reservation_id) REFERENCES reservation(reservation_id) ON DELETE CASCADE,"
+                                                        +
+                                                        "FOREIGN KEY (room_id) REFERENCES room(room_id))");
 
                         stmt.executeUpdate(
                                         "CREATE TABLE IF NOT EXISTS contact_message (" +
@@ -105,6 +159,37 @@ public class DatabaseInitializer {
                                                         "customer_id INT NULL," +
                                                         "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
                                                         "FOREIGN KEY (customer_id) REFERENCES customer(customer_id) ON DELETE SET NULL)");
+
+                        stmt.executeUpdate(
+                                        "CREATE TABLE IF NOT EXISTS booking (" +
+                                                        "booking_id INT AUTO_INCREMENT PRIMARY KEY," +
+                                                        "booking_ref VARCHAR(20) NOT NULL UNIQUE," +
+                                                        "customer_id INT NULL," +
+                                                        "guest_first_name VARCHAR(100) NOT NULL," +
+                                                        "guest_last_name VARCHAR(100) NOT NULL," +
+                                                        "guest_email VARCHAR(150) NOT NULL," +
+                                                        "guest_phone VARCHAR(50) NOT NULL," +
+                                                        "check_in_date DATE NOT NULL," +
+                                                        "check_out_date DATE NOT NULL," +
+                                                        "num_guests INT NOT NULL," +
+                                                        "num_nights INT NOT NULL," +
+                                                        "total_amount DECIMAL(10, 2) NOT NULL," +
+                                                        "status ENUM('pending', 'confirm', 'cancel', 'checked_in', 'complete') DEFAULT 'pending',"
+                                                        +
+                                                        "reservation_id INT NOT NULL," +
+                                                        "created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP," +
+                                                        "FOREIGN KEY (customer_id) REFERENCES customer(customer_id) ON DELETE SET NULL,"
+                                                        +
+                                                        "FOREIGN KEY (reservation_id) REFERENCES reservation(reservation_id))");
+
+                        stmt.executeUpdate(
+                                        "CREATE TABLE IF NOT EXISTS booking_room (" +
+                                                        "booking_id INT NOT NULL," +
+                                                        "room_id INT NOT NULL," +
+                                                        "PRIMARY KEY (booking_id, room_id)," +
+                                                        "FOREIGN KEY (booking_id) REFERENCES booking(booking_id) ON DELETE CASCADE,"
+                                                        +
+                                                        "FOREIGN KEY (room_id) REFERENCES room(room_id))");
 
                         System.out.println("Tables created successfully.");
 

@@ -22,4 +22,12 @@ public class ContactMessageService {
             return false;
         }
     }
+
+    public java.util.List<ContactMessage> getAllMessages() {
+        return contactMessageDAO.getAllMessages();
+    }
+
+    public boolean deleteMessage(int id) {
+        return contactMessageDAO.deleteMessage(id);
+    }
 }

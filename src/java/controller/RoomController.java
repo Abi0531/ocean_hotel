@@ -147,16 +147,13 @@ public class RoomController extends HttpServlet {
 
         try {
             String roomNumber = request.getParameter("roomNumber");
-            String roomTypeIdStr = request.getParameter("roomTypeId");
-            String pricePerNightStr = request.getParameter("pricePerNight");
-            String capacityStr = request.getParameter("capacity");
+            String typeIdStr = request.getParameter("typeId");
+            String floorNumberStr = request.getParameter("floorNumber");
             String status = request.getParameter("status");
-            String description = request.getParameter("description");
+            String isActiveStr = request.getParameter("isActive");
 
             if (roomNumber == null || roomNumber.trim().isEmpty() ||
-                    roomTypeIdStr == null || roomTypeIdStr.trim().isEmpty() ||
-                    pricePerNightStr == null || pricePerNightStr.trim().isEmpty() ||
-                    capacityStr == null || capacityStr.trim().isEmpty()) {
+                    typeIdStr == null || typeIdStr.trim().isEmpty()) {
 
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 result.put("error", "Mandatory fields are missing");
@@ -164,18 +161,17 @@ public class RoomController extends HttpServlet {
                 return;
             }
 
-            double pricePerNight = Double.parseDouble(pricePerNightStr);
-            int capacity = Integer.parseInt(capacityStr);
-            int roomTypeId = Integer.parseInt(roomTypeIdStr);
+            int typeId = Integer.parseInt(typeIdStr);
+            int floorNumber = (floorNumberStr != null && !floorNumberStr.isEmpty()) ? Integer.parseInt(floorNumberStr)
+                    : 1;
+            boolean isActive = isActiveStr == null || Boolean.parseBoolean(isActiveStr); // default true
 
             Room room = new Room();
             room.setRoomNumber(roomNumber);
-            room.setRoomTypeId(roomTypeId);
-            room.setPricePerNight(pricePerNight);
-            room.setCapacity(capacity);
+            room.setTypeId(typeId);
+            room.setFloorNumber(floorNumber);
             room.setStatus(status != null ? status : "Available");
-            room.setDescription(description);
-            // created_at is default current_timestamp in db
+            room.setActive(isActive);
 
             boolean success = roomService.addRoom(room);
 
@@ -188,7 +184,7 @@ public class RoomController extends HttpServlet {
             }
         } catch (NumberFormatException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            result.put("error", "Invalid number format for price or capacity");
+            result.put("error", "Invalid number format for ID or floor");
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             result.put("error", "Server error: " + e.getMessage());
@@ -205,16 +201,13 @@ public class RoomController extends HttpServlet {
         try {
             int roomId = Integer.parseInt(request.getParameter("roomId"));
             String roomNumber = request.getParameter("roomNumber");
-            String roomTypeIdStr = request.getParameter("roomTypeId");
-            String pricePerNightStr = request.getParameter("pricePerNight");
-            String capacityStr = request.getParameter("capacity");
+            String typeIdStr = request.getParameter("typeId");
+            String floorNumberStr = request.getParameter("floorNumber");
             String status = request.getParameter("status");
-            String description = request.getParameter("description");
+            String isActiveStr = request.getParameter("isActive");
 
             if (roomNumber == null || roomNumber.trim().isEmpty() ||
-                    roomTypeIdStr == null || roomTypeIdStr.trim().isEmpty() ||
-                    pricePerNightStr == null || pricePerNightStr.trim().isEmpty() ||
-                    capacityStr == null || capacityStr.trim().isEmpty()) {
+                    typeIdStr == null || typeIdStr.trim().isEmpty()) {
 
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 result.put("error", "Mandatory fields are missing");
@@ -222,18 +215,18 @@ public class RoomController extends HttpServlet {
                 return;
             }
 
-            double pricePerNight = Double.parseDouble(pricePerNightStr);
-            int capacity = Integer.parseInt(capacityStr);
-            int roomTypeId = Integer.parseInt(roomTypeIdStr);
+            int typeId = Integer.parseInt(typeIdStr);
+            int floorNumber = (floorNumberStr != null && !floorNumberStr.isEmpty()) ? Integer.parseInt(floorNumberStr)
+                    : 1;
+            boolean isActive = isActiveStr == null || Boolean.parseBoolean(isActiveStr); // default true
 
             Room room = new Room();
             room.setRoomId(roomId);
             room.setRoomNumber(roomNumber);
-            room.setRoomTypeId(roomTypeId);
-            room.setPricePerNight(pricePerNight);
-            room.setCapacity(capacity);
+            room.setTypeId(typeId);
+            room.setFloorNumber(floorNumber);
             room.setStatus(status != null ? status : "Available");
-            room.setDescription(description);
+            room.setActive(isActive);
 
             boolean success = roomService.updateRoom(room);
 
@@ -246,7 +239,7 @@ public class RoomController extends HttpServlet {
             }
         } catch (NumberFormatException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
-            result.put("error", "Invalid number format for ID, price or capacity");
+            result.put("error", "Invalid number format for ID or floor");
         } catch (Exception e) {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             result.put("error", "Server error: " + e.getMessage());

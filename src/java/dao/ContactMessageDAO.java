@@ -34,4 +34,45 @@ public class ContactMessageDAO {
             return false;
         }
     }
+
+    public java.util.List<ContactMessage> getAllMessages() {
+        java.util.List<ContactMessage> messages = new java.util.ArrayList<>();
+        String query = "SELECT * FROM contact_message ORDER BY created_at DESC";
+        try (Connection con = DBConnection.getDatabaseConnection();
+                PreparedStatement pst = con.prepareStatement(query);
+                java.sql.ResultSet rs = pst.executeQuery()) {
+
+            while (rs.next()) {
+                ContactMessage msg = new ContactMessage();
+                msg.setId(rs.getInt("id"));
+                msg.setFirstName(rs.getString("first_name"));
+                msg.setLastName(rs.getString("last_name"));
+                msg.setEmail(rs.getString("email"));
+                msg.setPhone(rs.getString("phone"));
+                msg.setSubject(rs.getString("subject"));
+                msg.setCheckInDate(rs.getDate("check_in_date"));
+                msg.setMessageBody(rs.getString("message_body"));
+                msg.setCustomerId(rs.getInt("customer_id"));
+                msg.setCreatedAt(rs.getTimestamp("created_at"));
+                messages.add(msg);
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return messages;
+    }
+
+    public boolean deleteMessage(int id) {
+        String query = "DELETE FROM contact_message WHERE id = ?";
+        try (Connection con = DBConnection.getDatabaseConnection();
+                PreparedStatement pst = con.prepareStatement(query)) {
+            pst.setInt(1, id);
+            int rowsAffected = pst.executeUpdate();
+            return rowsAffected > 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }

@@ -5,28 +5,28 @@ import java.sql.Timestamp;
 public class Room {
     private int roomId;
     private String roomNumber;
-    private int roomTypeId;
-    private String roomTypeName; // Usually joined from room_type table
-    private double pricePerNight;
-    private int capacity;
+    private int typeId;
+    private String typeName; // Joined from room_type table
+    private int floorNumber;
     private String status;
-    private String description;
+    private boolean isActive;
     private Timestamp createdAt;
+    private Timestamp updatedAt;
 
     public Room() {
     }
 
-    public Room(int roomId, String roomNumber, int roomTypeId, String roomTypeName, double pricePerNight, int capacity,
-            String status, String description, Timestamp createdAt) {
+    public Room(int roomId, String roomNumber, int typeId, String typeName, int floorNumber, String status,
+            boolean isActive, Timestamp createdAt, Timestamp updatedAt) {
         this.roomId = roomId;
         this.roomNumber = roomNumber;
-        this.roomTypeId = roomTypeId;
-        this.roomTypeName = roomTypeName; // Optional logic for joined queries
-        this.pricePerNight = pricePerNight;
-        this.capacity = capacity;
+        this.typeId = typeId;
+        this.typeName = typeName;
+        this.floorNumber = floorNumber;
         this.status = status;
-        this.description = description;
+        this.isActive = isActive;
         this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
     }
 
     public int getRoomId() {
@@ -45,36 +45,28 @@ public class Room {
         this.roomNumber = roomNumber;
     }
 
-    public int getRoomTypeId() {
-        return roomTypeId;
+    public int getTypeId() {
+        return typeId;
     }
 
-    public void setRoomTypeId(int roomTypeId) {
-        this.roomTypeId = roomTypeId;
+    public void setTypeId(int typeId) {
+        this.typeId = typeId;
     }
 
-    public String getRoomTypeName() {
-        return roomTypeName;
+    public String getTypeName() {
+        return typeName;
     }
 
-    public void setRoomTypeName(String roomTypeName) {
-        this.roomTypeName = roomTypeName;
+    public void setTypeName(String typeName) {
+        this.typeName = typeName;
     }
 
-    public double getPricePerNight() {
-        return pricePerNight;
+    public int getFloorNumber() {
+        return floorNumber;
     }
 
-    public void setPricePerNight(double pricePerNight) {
-        this.pricePerNight = pricePerNight;
-    }
-
-    public int getCapacity() {
-        return capacity;
-    }
-
-    public void setCapacity(int capacity) {
-        this.capacity = capacity;
+    public void setFloorNumber(int floorNumber) {
+        this.floorNumber = floorNumber;
     }
 
     public String getStatus() {
@@ -85,12 +77,12 @@ public class Room {
         this.status = status;
     }
 
-    public String getDescription() {
-        return description;
+    public boolean isActive() {
+        return isActive;
     }
 
-    public void setDescription(String description) {
-        this.description = description;
+    public void setActive(boolean isActive) {
+        this.isActive = isActive;
     }
 
     public Timestamp getCreatedAt() {
@@ -99,5 +91,13 @@ public class Room {
 
     public void setCreatedAt(Timestamp createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Timestamp getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(Timestamp updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

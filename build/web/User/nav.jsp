@@ -23,35 +23,41 @@
                         <li><a href="gallery.jsp" class="<%= isGal %>">Gallery</a></li>
                         <li><a href="about.jsp" class="<%= isAbt %>">About</a></li>
                         <li><a href="contact.jsp" class="<%= isCon %>">Contact</a></li>
-                        <li><a href="booking.jsp" class="book-now-btn">Book Now</a></li>
+                        <% if (session.getAttribute("loggedInCustomer") !=null) { %>
+                            <li><a href="booking.jsp" class="book-now-btn">Book Now</a></li>
+                            <% } else { %>
+                                <li><a href="${pageContext.request.contextPath}/login.jsp?redirect=booking.jsp"
+                                        class="book-now-btn"
+                                        onclick="alert('Please login first to access booking.');">Book Now</a></li>
+                                <% } %>
 
-                        <%-- Profile or Login --%>
-                            <% if (session.getAttribute("loggedInCustomer") !=null) { String cName=(String)
-                                session.getAttribute("customerName"); Integer cId=(Integer)
-                                session.getAttribute("customerId"); if (cName==null) cName="User" ; String
-                                initial=String.valueOf(cName.charAt(0)).toUpperCase(); %>
-                                <li class="user-profile">
-                                    <span>
-                                        <span class="avatar">
-                                            <%= initial %>
-                                        </span>
-                                        <%= cName %> &#9662;
-                                    </span>
-                                    <div class="dropdown-content">
-                                        <a
-                                            href="${pageContext.request.contextPath}/CustomerController?action=view&id=<%= cId %>">&#128100;
-                                            My Profile</a>
-                                        <a href="${pageContext.request.contextPath}/changePassword.jsp">&#9881;
-                                            Settings</a>
-                                        <a href="${pageContext.request.contextPath}/CustomerController?action=logout"
-                                            class="logout-btn-link">&#128682;
-                                            Logout</a>
-                                    </div>
-                                </li>
-                                <% } else { %>
-                                    <li><a href="${pageContext.request.contextPath}/login.jsp"
-                                            class="login-btn-teal">Login</a></li>
-                                    <% } %>
+                                    <%-- Profile or Login --%>
+                                        <% if (session.getAttribute("loggedInCustomer") !=null) { String cName=(String)
+                                            session.getAttribute("customerName"); Integer cId=(Integer)
+                                            session.getAttribute("customerId"); if (cName==null) cName="User" ; String
+                                            initial=String.valueOf(cName.charAt(0)).toUpperCase(); %>
+                                            <li class="user-profile">
+                                                <span>
+                                                    <span class="avatar">
+                                                        <%= initial %>
+                                                    </span>
+                                                    <%= cName %> &#9662;
+                                                </span>
+                                                <div class="dropdown-content">
+                                                    <a
+                                                        href="${pageContext.request.contextPath}/CustomerController?action=view&id=<%= cId %>">&#128100;
+                                                        My Profile</a>
+                                                    <a href="${pageContext.request.contextPath}/changePassword.jsp">&#9881;
+                                                        Settings</a>
+                                                    <a href="${pageContext.request.contextPath}/CustomerController?action=logout"
+                                                        class="logout-btn-link">&#128682;
+                                                        Logout</a>
+                                                </div>
+                                            </li>
+                                            <% } else { %>
+                                                <li><a href="${pageContext.request.contextPath}/login.jsp"
+                                                        class="login-btn-teal">Login</a></li>
+                                                <% } %>
                     </ul>
 
                     <div class="mobile-toggle" id="mobileToggle">

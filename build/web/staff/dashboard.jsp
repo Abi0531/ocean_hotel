@@ -1,242 +1,152 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="model.Staff" %>
-<%
-    // Check if user is logged in
-    Staff loggedInStaff = (Staff) session.getAttribute("loggedInStaff");
-    if (loggedInStaff == null) {
-        response.sendRedirect("../login.jsp");
-        return;
-    }
-%>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Staff Dashboard - Ocean</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: #f0f2f5;
-        }
-        
-        .navbar {
-            background: #34495e;
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #fff;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        
-        .user-info span {
-            color: #ecf0f1;
-        }
-        
-        .logout-btn {
-            background: #e74c3c;
-            color: white;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 14px;
-        }
-        
-        .logout-btn:hover {
-            background: #c0392b;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-        
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 30px;
-        }
-        
-        .welcome-card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .stat-card h3 {
-            color: #7f8c8d;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-        
-        .stat-card .number {
-            color: #2c3e50;
-            font-size: 28px;
-            font-weight: bold;
-        }
-        
-        .tasks-panel {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .tasks-panel h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-        }
-        
-        .task-list {
-            list-style: none;
-        }
-        
-        .task-item {
-            padding: 15px;
-            border-bottom: 1px solid #ecf0f1;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .task-item:last-child {
-            border-bottom: none;
-        }
-        
-        .task-title {
-            color: #34495e;
-            font-weight: 500;
-        }
-        
-        .task-status {
-            background: #f39c12;
-            color: white;
-            padding: 5px 10px;
-            border-radius: 3px;
-            font-size: 12px;
-        }
-        
-        .quick-actions {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
-            margin-top: 30px;
-        }
-        
-        .action-btn {
-            background: #3498db;
-            color: white;
-            padding: 12px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-        
-        .action-btn:hover {
-            background: #2980b9;
-        }
-    </style>
-</head>
-<body>
-    <div class="navbar">
-        <div class="logo">Ocean Staff Portal</div>
-        <div class="user-info">
-            <span>Welcome, <%= loggedInStaff.getFullName() %></span>
-            <a href="../LogoutServlet" class="logout-btn">Logout</a>
-        </div>
-    </div>
-    
-    <div class="container">
-        <h1>Staff Dashboard</h1>
-        
-        <div class="welcome-card">
-            <h2>Welcome back, <%= loggedInStaff.getFullName() %>!</h2>
-            <p>You are logged in as a staff member.</p>
-        </div>
-        
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Pending Tasks</h3>
-                <div class="number">5</div>
-            </div>
-            <div class="stat-card">
-                <h3>Completed</h3>
-                <div class="number">12</div>
-            </div>
-            <div class="stat-card">
-                <h3>In Progress</h3>
-                <div class="number">3</div>
-            </div>
-            <div class="stat-card">
-                <h3>Deadline</h3>
-                <div class="number">2 days</div>
-            </div>
-        </div>
-        
-        <div class="tasks-panel">
-            <h2>Your Tasks</h2>
-            <ul class="task-list">
-                <li class="task-item">
-                    <span class="task-title">Complete monthly report</span>
-                    <span class="task-status">In Progress</span>
-                </li>
-                <li class="task-item">
-                    <span class="task-title">Update customer information</span>
-                    <span class="task-status">Pending</span>
-                </li>
-                <li class="task-item">
-                    <span class="task-title">Review documents</span>
-                    <span class="task-status">Completed</span>
-                </li>
-                <li class="task-item">
-                    <span class="task-title">Team meeting</span>
-                    <span class="task-status">Today 2PM</span>
-                </li>
-            </ul>
-            
-            <div class="quick-actions">
-                <a href="#" class="action-btn">View All Tasks</a>
-                <a href="#" class="action-btn">Create Report</a>
-                <a href="#" class="action-btn">My Profile</a>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+    <%@ page import="model.Staff" %>
+        <% /* Check if user is logged in */ Staff loggedInStaff=(Staff) session.getAttribute("loggedInStaff"); if
+            (loggedInStaff==null) { response.sendRedirect("../login.jsp"); return; } %>
+            <!DOCTYPE html>
+            <html lang="en">
+
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>Staff Dashboard | Ocean View Resort</title>
+
+                <!-- Link to staff portal CSS -->
+                <link rel="stylesheet" href="${pageContext.request.contextPath}/staff/css/staff.css">
+
+                <!-- Font Awesome for Icons -->
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+            </head>
+
+            <body>
+
+                <!-- SIDEBAR INCLUDE -->
+                <%@ include file="sidebar.jsp" %>
+
+                    <!-- MAIN WRAPPER -->
+                    <div class="main-wrapper">
+
+                        <!-- TOP NAV INCLUDE -->
+                        <%@ include file="nav.jsp" %>
+
+                            <!-- CONTENT AREA -->
+                            <main class="content-area">
+
+                                <div class="page-header">
+                                    <h1 class="page-title">Staff Dashboard</h1>
+                                    <div class="breadcrumb">
+                                        <a href="dashboard.jsp">Home</a> / Dashboard
+                                    </div>
+                                </div>
+
+                                <!-- Welcome Alert -->
+                                <div class="panel" style="border-left: 4px solid var(--staff-primary);">
+                                    <div class="panel-body">
+                                        <h2
+                                            style="font-size: 1.2rem; color: var(--staff-secondary); margin-bottom: 5px;">
+                                            Welcome back, <%= loggedInStaff.getName() %>!</h2>
+                                        <p style="color: var(--staff-text-light);">You are logged in as a staff member.
+                                            Here is your overview for today.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Dashboard Widget Grid -->
+                                <div class="dashboard-grid">
+                                    <div class="stat-card">
+                                        <div class="stat-icon primary">
+                                            <i class="fas fa-tasks"></i>
+                                        </div>
+                                        <div class="stat-details">
+                                            <h3>5</h3>
+                                            <p>Pending Tasks</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="stat-card">
+                                        <div class="stat-icon success">
+                                            <i class="fas fa-check-circle"></i>
+                                        </div>
+                                        <div class="stat-details">
+                                            <h3>12</h3>
+                                            <p>Completed Tasks</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="stat-card">
+                                        <div class="stat-icon warning">
+                                            <i class="fas fa-spinner"></i>
+                                        </div>
+                                        <div class="stat-details">
+                                            <h3>3</h3>
+                                            <p>In Progress</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="stat-card">
+                                        <div class="stat-icon danger">
+                                            <i class="fas fa-clock"></i>
+                                        </div>
+                                        <div class="stat-details">
+                                            <h3>2 Days</h3>
+                                            <p>Next Deadline</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="panel">
+                                    <div class="panel-header">
+                                        <span class="panel-title"><i class="fas fa-list-ul"></i> Your Assigned
+                                            Tasks</span>
+                                        <button
+                                            style="padding: 5px 10px; background: none; border: 1px solid var(--staff-border); border-radius: 4px; cursor: pointer;">View
+                                            All</button>
+                                    </div>
+                                    <div class="panel-body" style="padding: 0;">
+                                        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                                            <thead>
+                                                <tr style="border-bottom: 2px solid var(--staff-border);">
+                                                    <th style="padding: 15px 25px;">Task Title</th>
+                                                    <th style="padding: 15px 25px;">Deadline</th>
+                                                    <th style="padding: 15px 25px;">Priority</th>
+                                                    <th style="padding: 15px 25px;">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr style="border-bottom: 1px solid var(--staff-border);">
+                                                    <td style="padding: 15px 25px;">Complete monthly report</td>
+                                                    <td style="padding: 15px 25px;">Tomorrow</td>
+                                                    <td style="padding: 15px 25px;">High</td>
+                                                    <td style="padding: 15px 25px;"><span
+                                                            style="padding: 4px 10px; border-radius: 50px; background-color: rgba(243, 156, 18, 0.1); color: var(--staff-warning); font-weight: bold; font-size: 0.8rem;">In
+                                                            Progress</span></td>
+                                                </tr>
+                                                <tr style="border-bottom: 1px solid var(--staff-border);">
+                                                    <td style="padding: 15px 25px;">Update customer information</td>
+                                                    <td style="padding: 15px 25px;">Next Monday</td>
+                                                    <td style="padding: 15px 25px;">Medium</td>
+                                                    <td style="padding: 15px 25px;"><span
+                                                            style="padding: 4px 10px; border-radius: 50px; background-color: rgba(231, 76, 60, 0.1); color: var(--staff-danger); font-weight: bold; font-size: 0.8rem;">Pending</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding: 15px 25px;">Review documents</td>
+                                                    <td style="padding: 15px 25px;">Yesterday</td>
+                                                    <td style="padding: 15px 25px;">Low</td>
+                                                    <td style="padding: 15px 25px;"><span
+                                                            style="padding: 4px 10px; border-radius: 50px; background-color: rgba(46, 204, 113, 0.1); color: var(--staff-success); font-weight: bold; font-size: 0.8rem;">Completed</span>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                            </main>
+
+                            <!-- FOOTER INCLUDE -->
+                            <%@ include file="footer.jsp" %>
+
+                    </div>
+
+            </body>
+
+            </html>

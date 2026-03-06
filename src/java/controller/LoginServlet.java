@@ -1,7 +1,7 @@
-    /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
- */
+/*
+* Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+* Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Servlet.java to edit this template
+*/
 package controller;
 
 import java.io.IOException;
@@ -74,13 +74,14 @@ public class LoginServlet extends HttpServlet {
             // Create session
             HttpSession session = request.getSession();
             session.setAttribute("loggedInStaff", staff);
-            session.setAttribute("staffId", staff.getStaffId());
-            session.setAttribute("staffName", staff.getName());
-            session.setAttribute("roleId", staff.getRoleId());
+            session.setAttribute("staff_id", staff.getStaffId());
+            session.setAttribute("staff_name", staff.getName());
+            session.setAttribute("role_id", staff.getRoleId());
+            session.setAttribute("role_name", staff.getRoleId() == 1 ? "Admin" : "Staff");
 
             // Role-based redirection
             if (staff.getRoleId() == 1) { // Admin role (assuming roleId 1 = Admin)
-                response.sendRedirect("admin/dashboard.jsp");
+                response.sendRedirect(request.getContextPath() + "/DashboardController");
             } else { // Staff role (roleId 2 or others)
                 response.sendRedirect("staff/dashboard.jsp");
             }
