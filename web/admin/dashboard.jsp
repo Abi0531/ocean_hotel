@@ -1,194 +1,153 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="model.Staff" %>
-<%
-    // Check if user is logged in and is admin
-    Staff loggedInStaff = (Staff) session.getAttribute("loggedInStaff");
-    if (loggedInStaff == null || loggedInStaff.getRoleId() != 1) {
-        response.sendRedirect("../login.jsp");
-        return;
-    }
-%>
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Ocean</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        body {
-            background: #f0f2f5;
-        }
-        
-        .navbar {
-            background: #2c3e50;
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #fff;
-        }
-        
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        
-        .user-info span {
-            color: #ecf0f1;
-        }
-        
-        .logout-btn {
-            background: #e74c3c;
-            color: white;
-            padding: 8px 16px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 14px;
-        }
-        
-        .logout-btn:hover {
-            background: #c0392b;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-        
-        h1 {
-            color: #2c3e50;
-            margin-bottom: 30px;
-        }
-        
-        .welcome-card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-bottom: 30px;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .stat-card h3 {
-            color: #7f8c8d;
-            font-size: 14px;
-            margin-bottom: 10px;
-        }
-        
-        .stat-card .number {
-            color: #2c3e50;
-            font-size: 28px;
-            font-weight: bold;
-        }
-        
-        .admin-panel {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        
-        .admin-panel h2 {
-            color: #2c3e50;
-            margin-bottom: 20px;
-        }
-        
-        .admin-links {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-        
-        .admin-link {
-            background: #3498db;
-            color: white;
-            padding: 15px;
-            text-align: center;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-        }
-        
-        .admin-link:hover {
-            background: #2980b9;
-        }
-    </style>
-</head>
-<body>
-    <div class="navbar">
-        <div class="logo">Ocean Admin</div>
-        <div class="user-info">
-            <span>Welcome, <%= loggedInStaff.getFullName() %> (Admin)</span>
-            <a href="../LogoutServlet" class="logout-btn">Logout</a>
-        </div>
-    </div>
-    
-    <div class="container">
-        <h1>Admin Dashboard</h1>
-        
-        <div class="welcome-card">
-            <h2>Welcome back, <%= loggedInStaff.getFullName() %>!</h2>
-            <p>You have full administrative access to manage the system.</p>
-        </div>
-        
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h3>Total Staff</h3>
-                <div class="number">25</div>
-            </div>
-            <div class="stat-card">
-                <h3>Active Users</h3>
-                <div class="number">18</div>
-            </div>
-            <div class="stat-card">
-                <h3>Reports</h3>
-                <div class="number">12</div>
-            </div>
-            <div class="stat-card">
-                <h3>System Status</h3>
-                <div class="number">Online</div>
-            </div>
-        </div>
-        
-        <div class="admin-panel">
-            <h2>Admin Controls</h2>
-            <div class="admin-links">
-                <a href="../StaffController?action=list" class="admin-link">Manage Staff</a>
-                <a href="#" class="admin-link">User Reports</a>
-                <a href="#" class="admin-link">System Settings</a>
-                <a href="#" class="admin-link">View Logs</a>
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+<%-- Document : dashboard.jsp Description: Main Dashboard for Ocean View Resort Admin Portal --%>
+    <%@page contentType="text/html" pageEncoding="UTF-8" %>
+        <!DOCTYPE html>
+        <html lang="en">
+
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Admin Dashboard | Ocean View Resort</title>
+
+            <!-- Link to the newly generated admin.css -->
+            <link rel="stylesheet" href="${pageContext.request.contextPath}/admin/css/admin.css">
+
+            <!-- Font Awesome for Icons -->
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        </head>
+
+        <body>
+
+            <!-- SIDEBAR INCLUDE -->
+            <%@ include file="sidebar.jsp" %>
+
+                <!-- MAIN WRAPPER -->
+                <div class="main-wrapper">
+
+                    <!-- TOP NAV INCLUDE -->
+                    <%@ include file="nav.jsp" %>
+
+                        <!-- CONTENT AREA -->
+                        <main class="content-area">
+
+                            <div class="page-header">
+                                <h1 class="page-title">Dashboard Overview</h1>
+                                <div class="breadcrumb">
+                                    <a href="dashboard.jsp">Home</a> / Dashboard
+                                </div>
+                            </div>
+
+                            <!-- Welcome Alert -->
+                            <div class="panel" style="border-left: 4px solid var(--admin-primary);">
+                                <div class="panel-body">
+                                    <h2 style="font-size: 1.2rem; color: var(--admin-secondary); margin-bottom: 5px;">
+                                        Welcome back, ${sessionScope.loggedInStaff != null ?
+                                        sessionScope.loggedInStaff.name : 'Administrator'}!</h2>
+                                    <p style="color: var(--admin-text-light);">Here's what is happening with your hotel
+                                        today.</p>
+                                </div>
+                            </div>
+
+                            <!-- Dashboard Widget Grid -->
+                            <div class="dashboard-grid">
+
+                                <div class="stat-card">
+                                    <div class="stat-icon primary">
+                                        <i class="fas fa-bed"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3>24</h3>
+                                        <p>Available Rooms</p>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-icon success">
+                                        <i class="fas fa-calendar-check"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3>15</h3>
+                                        <p>Today's Bookings</p>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-icon warning">
+                                        <i class="fas fa-users"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3>186</h3>
+                                        <p>Total Customers</p>
+                                    </div>
+                                </div>
+
+                                <div class="stat-card">
+                                    <div class="stat-icon danger">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="stat-details">
+                                        <h3>8</h3>
+                                        <p>New Messages</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Recent Activity Panel -->
+                            <div class="panel">
+                                <div class="panel-header">
+                                    <span class="panel-title"><i class="fas fa-clock"></i> Recent Activity</span>
+                                    <button
+                                        style="padding: 5px 10px; background: none; border: 1px solid var(--admin-border); border-radius: 4px; cursor: pointer;">View
+                                        All</button>
+                                </div>
+                                <div class="panel-body" style="padding: 0;">
+                                    <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                                        <thead>
+                                            <tr style="border-bottom: 2px solid var(--admin-border);">
+                                                <th style="padding: 15px 25px;">Action</th>
+                                                <th style="padding: 15px 25px;">User</th>
+                                                <th style="padding: 15px 25px;">Date & Time</th>
+                                                <th style="padding: 15px 25px;">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Mock Data -->
+                                            <tr style="border-bottom: 1px solid var(--admin-border);">
+                                                <td style="padding: 15px 25px;">New Booking #10432</td>
+                                                <td style="padding: 15px 25px;">John Smith</td>
+                                                <td style="padding: 15px 25px;">Just now</td>
+                                                <td style="padding: 15px 25px;"><span
+                                                        style="padding: 4px 10px; border-radius: 50px; background-color: rgba(76, 175, 80, 0.1); color: var(--admin-success); font-weight: bold; font-size: 0.8rem;">Confirmed</span>
+                                                </td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--admin-border);">
+                                                <td style="padding: 15px 25px;">Contact Msg Received</td>
+                                                <td style="padding: 15px 25px;">Sarah Davis</td>
+                                                <td style="padding: 15px 25px;">1 hour ago</td>
+                                                <td style="padding: 15px 25px;"><span
+                                                        style="padding: 4px 10px; border-radius: 50px; background-color: rgba(255, 152, 0, 0.1); color: var(--admin-warning); font-weight: bold; font-size: 0.8rem;">Pending</span>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 15px 25px;">Room 204 Checkout</td>
+                                                <td style="padding: 15px 25px;">Mike Johnson</td>
+                                                <td style="padding: 15px 25px;">3 hours ago</td>
+                                                <td style="padding: 15px 25px;"><span
+                                                        style="padding: 4px 10px; border-radius: 50px; background-color: rgba(30, 136, 229, 0.1); color: var(--admin-primary); font-weight: bold; font-size: 0.8rem;">Completed</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </main>
+
+                        <!-- FOOTER INCLUDE -->
+                        <%@ include file="footer.jsp" %>
+
+                </div>
+
+        </body>
+
+        </html>

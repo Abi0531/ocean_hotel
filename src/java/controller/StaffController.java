@@ -22,13 +22,13 @@ import java.sql.Connection;
 import com.google.gson.Gson;
 import java.util.HashMap;
 import java.util.Map;
-
+import org.mindrot.jbcrypt.BCrypt;
 
 /**
  *
  * @author keeth
  */
-@WebServlet(name = "StaffController", urlPatterns = {"/StaffController"})
+@WebServlet(name = "StaffController", urlPatterns = { "/StaffController" })
 public class StaffController extends HttpServlet {
 
     private StaffService staffService;
@@ -91,7 +91,7 @@ public class StaffController extends HttpServlet {
                 try {
                     int deleteId = Integer.parseInt(request.getParameter("id"));
                     boolean deleted = staffService.deleteStaff(deleteId);
-                    
+
                     Map<String, String> result = new HashMap<>();
                     if (deleted) {
                         response.setStatus(HttpServletResponse.SC_OK);
@@ -156,7 +156,7 @@ public class StaffController extends HttpServlet {
             throws IOException {
 
         Map<String, String> result = new HashMap<>();
-        
+
         try {
             String username = request.getParameter("username");
             String password = request.getParameter("password");
@@ -165,9 +165,9 @@ public class StaffController extends HttpServlet {
 
             // Validate input
             if (username == null || username.trim().isEmpty() ||
-                password == null || password.trim().isEmpty() ||
-                fullName == null || fullName.trim().isEmpty()) {
-                
+                    password == null || password.trim().isEmpty() ||
+                    fullName == null || fullName.trim().isEmpty()) {
+
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 result.put("error", "All fields are required");
                 response.getWriter().write(gson.toJson(result));
@@ -175,9 +175,13 @@ public class StaffController extends HttpServlet {
             }
 
             Staff staff = new Staff();
-            staff.setUsername(username);
-            staff.setPassword(password);
-            staff.setFullName(fullName);
+            staff.setEmail(username); // form passes username but we treat it as email
+
+            // Hash the password before saving
+            String hashedPassword = org.mindrot.jbcrypt.BCrypt.hashpw(password, org.mindrot.jbcrypt.BCrypt.gensalt());
+            staff.setPassword(hashedPassword);
+
+            staff.setName(fullName); // form passes fullName but we treat it as name
             staff.setRoleId(roleId);
             staff.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 
@@ -197,7 +201,7 @@ public class StaffController extends HttpServlet {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             result.put("error", "Server error: " + e.getMessage());
         }
-        
+
         response.getWriter().write(gson.toJson(result));
     }
 
@@ -206,7 +210,7 @@ public class StaffController extends HttpServlet {
             throws IOException {
 
         Map<String, String> result = new HashMap<>();
-        
+
         try {
             int staffId = Integer.parseInt(request.getParameter("staffId"));
             String username = request.getParameter("username");
@@ -216,9 +220,9 @@ public class StaffController extends HttpServlet {
 
             // Validate input
             if (username == null || username.trim().isEmpty() ||
-                password == null || password.trim().isEmpty() ||
-                fullName == null || fullName.trim().isEmpty()) {
-                
+                    password == null || password.trim().isEmpty() ||
+                    fullName == null || fullName.trim().isEmpty()) {
+
                 response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
                 result.put("error", "All fields are required");
                 response.getWriter().write(gson.toJson(result));
@@ -227,9 +231,13 @@ public class StaffController extends HttpServlet {
 
             Staff staff = new Staff();
             staff.setStaffId(staffId);
-            staff.setUsername(username);
-            staff.setPassword(password);
-            staff.setFullName(fullName);
+            staff.setEmail(username); // form passes username but we treat it as email
+
+            // Hash the password before updating
+            String hashedPassword = org.mindrot.jbcrypt.BCrypt.hashpw(password, org.mindrot.jbcrypt.BCrypt.gensalt());
+            staff.setPassword(hashedPassword);
+
+            staff.setName(fullName); // form passes fullName but we treat it as name
             staff.setRoleId(roleId);
 
             boolean success = staffService.updateStaff(staff);
@@ -248,7 +256,7 @@ public class StaffController extends HttpServlet {
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             result.put("error", "Server error: " + e.getMessage());
         }
-        
+
         response.getWriter().write(gson.toJson(result));
     }
 }

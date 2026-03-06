@@ -9,10 +9,11 @@ import model.Staff;
 
 import java.sql.SQLException;
 import java.util.List;
+import org.mindrot.jbcrypt.BCrypt;
 
 public class StaffService {
     private StaffDAO staffDAO;
-    
+
     public StaffService(StaffDAO staffDAO) {
         this.staffDAO = staffDAO;
     }
@@ -61,13 +62,23 @@ public class StaffService {
             return false;
         }
     }
-    
-    public Staff authenticate(String username, String password) {
-        Staff staff = staffDAO.getStaffByUsername(username);
-        if (staff != null && staff.getPassword().equals(password)) {
-            return staff;
+
+    public Staff authenticate(String email, String password) {
+        Staff staff = staffDAO.getStaffByEmail(email);
+        if (staff != null) {
+            try {
+                if (org.mindrot.jbcrypt.BCrypt.checkpw(password, staff.getPassword())) {
+                    return staff;
+                }
+            } catch (IllegalArgumentException e) {
+                // Handle legacy plain-text passwords if the database was not recreated
+                if (staff.getPassword().equals(password)) {
+                    // Password matches plaintext. Ideally, update the DB with hash here.
+                    return staff;
+                }
+            }
         }
         return null;
     }
-    
+
 }

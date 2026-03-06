@@ -11,39 +11,44 @@ import java.util.List;
 
 public class StaffDAO {
     private Connection conn;
-    
+
     public StaffDAO(Connection conn) {
         this.conn = conn;
     }
-    
+
     // Add new staff
     public boolean addStaff(Staff staff) throws SQLException {
-        String sql = "INSERT INTO staff (username, password, full_name, role_id) VALUES (?, ?, ?, ?)";
+        String sql = "INSERT INTO staff (name, email, email_verified_at, password, image, role_id, two_factor_secret, two_factor_recovery_codes, photo, profile_photo_path, status, remember_token, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, staff.getUsername());
-            stmt.setString(2, staff.getPassword());
-            stmt.setString(3, staff.getFullName());
-            stmt.setInt(4, staff.getRoleId());
+            stmt.setString(1, staff.getName());
+            stmt.setString(2, staff.getEmail());
+            stmt.setTimestamp(3, staff.getEmailVerifiedAt());
+            stmt.setString(4, staff.getPassword());
+            stmt.setString(5, staff.getImage());
+            stmt.setInt(6, staff.getRoleId());
+            stmt.setString(7, staff.getTwoFactorSecret());
+            stmt.setString(8, staff.getTwoFactorRecoveryCodes());
+            stmt.setString(9, staff.getPhoto());
+            stmt.setString(10, staff.getProfilePhotoPath());
+            stmt.setString(11, staff.getStatus() != null ? staff.getStatus() : "ACTIVE");
+            stmt.setString(12, staff.getRememberToken());
+            stmt.setTimestamp(13,
+                    staff.getCreatedAt() != null ? staff.getCreatedAt() : new Timestamp(System.currentTimeMillis()));
+            stmt.setTimestamp(14,
+                    staff.getUpdatedAt() != null ? staff.getUpdatedAt() : new Timestamp(System.currentTimeMillis()));
             int rowsInserted = stmt.executeUpdate();
             return rowsInserted > 0;
         }
     }
-    
-        // Get staff by ID
+
+    // Get staff by ID
     public Staff getStaffById(int staffId) throws SQLException {
         String sql = "SELECT * FROM staff WHERE staff_id = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, staffId);
             ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
-                return new Staff(
-                    rs.getInt("staff_id"),
-                    rs.getString("username"),
-                    rs.getString("password"),
-                    rs.getString("full_name"),
-                    rs.getInt("role_id"),
-                    rs.getTimestamp("created_at")
-                );
+                return mapResultSetToStaff(rs);
             }
         }
         return null;
@@ -54,17 +59,9 @@ public class StaffDAO {
         List<Staff> staffList = new ArrayList<>();
         String sql = "SELECT * FROM staff";
         try (Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
-                Staff staff = new Staff(
-                    rs.getInt("staff_id"),
-                    rs.getString("username"),
-                    rs.getString("password"),
-                    rs.getString("full_name"),
-                    rs.getInt("role_id"),
-                    rs.getTimestamp("created_at")
-                );
-                staffList.add(staff);
+                staffList.add(mapResultSetToStaff(rs));
             }
         }
         return staffList;
@@ -72,13 +69,22 @@ public class StaffDAO {
 
     // Update staff
     public boolean updateStaff(Staff staff) throws SQLException {
-        String sql = "UPDATE staff SET username=?, password=?, full_name=?, role_id=? WHERE staff_id=?";
+        String sql = "UPDATE staff SET name=?, email=?, email_verified_at=?, password=?, image=?, role_id=?, two_factor_secret=?, two_factor_recovery_codes=?, photo=?, profile_photo_path=?, status=?, remember_token=?, updated_at=? WHERE staff_id=?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, staff.getUsername());
-            stmt.setString(2, staff.getPassword());
-            stmt.setString(3, staff.getFullName());
-            stmt.setInt(4, staff.getRoleId());
-            stmt.setInt(5, staff.getStaffId());
+            stmt.setString(1, staff.getName());
+            stmt.setString(2, staff.getEmail());
+            stmt.setTimestamp(3, staff.getEmailVerifiedAt());
+            stmt.setString(4, staff.getPassword());
+            stmt.setString(5, staff.getImage());
+            stmt.setInt(6, staff.getRoleId());
+            stmt.setString(7, staff.getTwoFactorSecret());
+            stmt.setString(8, staff.getTwoFactorRecoveryCodes());
+            stmt.setString(9, staff.getPhoto());
+            stmt.setString(10, staff.getProfilePhotoPath());
+            stmt.setString(11, staff.getStatus());
+            stmt.setString(12, staff.getRememberToken());
+            stmt.setTimestamp(13, new Timestamp(System.currentTimeMillis()));
+            stmt.setInt(14, staff.getStaffId());
             int rowsUpdated = stmt.executeUpdate();
             return rowsUpdated > 0;
         }
@@ -93,26 +99,39 @@ public class StaffDAO {
             return rowsDeleted > 0;
         }
     }
-    
-    public Staff getStaffByUsername(String username) {
-        String sql = "SELECT * FROM staff WHERE username = ?";
+
+    public Staff getStaffByEmail(String email) {
+        String sql = "SELECT * FROM staff WHERE email = ?";
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, username);
+            stmt.setString(1, email);
             ResultSet rs = stmt.executeQuery();
 
             if (rs.next()) {
-                Staff staff = new Staff();
-                staff.setStaffId(rs.getInt("staff_id"));
-                staff.setUsername(rs.getString("username"));
-                staff.setPassword(rs.getString("password"));
-                staff.setFullName(rs.getString("full_name"));
-                staff.setRoleId(rs.getInt("role_id"));
-                staff.setCreatedAt(rs.getTimestamp("created_at"));
-                return staff;
+                return mapResultSetToStaff(rs);
             }
         } catch (SQLException e) {
             e.printStackTrace();
         }
         return null;
+    }
+
+    // Helper method to map ResultSet to Staff model
+    private Staff mapResultSetToStaff(ResultSet rs) throws SQLException {
+        return new Staff(
+                rs.getInt("staff_id"),
+                rs.getString("name"),
+                rs.getString("email"),
+                rs.getTimestamp("email_verified_at"),
+                rs.getString("password"),
+                rs.getString("image"),
+                rs.getInt("role_id"),
+                rs.getString("two_factor_secret"),
+                rs.getString("two_factor_recovery_codes"),
+                rs.getString("photo"),
+                rs.getString("profile_photo_path"),
+                rs.getString("status"),
+                rs.getString("remember_token"),
+                rs.getTimestamp("created_at"),
+                rs.getTimestamp("updated_at"));
     }
 }
